@@ -17,7 +17,10 @@ export function followScroll(section) {
     const rest = (rect.top + scrollY) / vh;
     const start = Math.min(0.55, rest - 0.05);
     const end = start - 0.2;
-    const butter = top < end;
+    // Butter lasts until the next section is halfway up the screen
+    const next = section.nextElementSibling;
+    const nextTop = next ? next.getBoundingClientRect().top / vh : 1;
+    const butter = top < end && nextTop > 0.5;
     root.style.setProperty("--hero-fade", clamp((top - end) / 0.2));
     root.classList.toggle("on-butter", butter);
     if (butter) root.classList.add("was-butter");
