@@ -13,7 +13,7 @@
   ];
 </script>
 
-<section id="stack" class="overflow-x-clip pt-20 md:pt-28 pb-48">
+<section id="stack" class="overflow-x-clip pt-20 md:pt-28 pb-24 md:pb-32">
   <div class="max-w-[1280px] mx-auto px-5 md:px-8">
     <div class="intro" {@attach scrollProgress({ from: 0.95, to: 0.5 })}>
       <h2 class="display text-4xl md:text-6xl font-extrabold leading-none">

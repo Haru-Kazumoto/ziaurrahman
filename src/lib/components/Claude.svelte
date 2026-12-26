@@ -5,7 +5,9 @@
 </script>
 
 <h3 id="claude" {@attach scrollProgress({ from: 0.92, to: 0.35 })}>
-  <span class="aside display font-extrabold">Oh, and also</span>
+  <span class="aside display font-extrabold">
+    Oh, and shoutout to my coding partner
+  </span>
   <img class="logo" src={logo} width="9156" height="2000" alt="Claude" />
 </h3>
 
@@ -17,6 +19,7 @@
     display: block;
     font-size: 1.75rem;
     line-height: 1;
+    text-wrap: balance;
   }
   .logo {
     width: 100%;
