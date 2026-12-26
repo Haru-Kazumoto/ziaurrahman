@@ -1,846 +1,870 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A2F66" />
+    <title>Ziaurrahman.dev</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ziaurrahman.dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Flowbite & Tailwind -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"
-    rel="stylesheet"
-  />
-  <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Theme: marine blue (main), bright red (actions), butter yellow (accents)
+      const marine = { DEFAULT: "#0A2F66", light: "#12438A", deep: "#072450" };
+      const signal = { DEFAULT: "#E3172D", dark: "#BF0F23" };
+      const butter = { DEFAULT: "#FFE694", light: "#FFF1C2" };
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['system-ui', 'ui-sans-serif', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            'z-bg': '#0D1117',
-            'z-section': '#0F172A',
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Archivo", "system-ui", "sans-serif"],
+            },
+            colors: {
+              marine,
+              signal,
+              butter,
+              gray: { 300: "#DCE6F5" },
+            },
           },
         },
-      },
-    };
+      };
+    </script>
 
-    // Default to dark on first load
-    document.documentElement.classList.add('dark');
-  </script>
-</head>
+    <style>
+      [v-cloak] {
+        display: none;
+      }
 
-<body
-  class="text-black bg-slate-50 dark:bg-z-bg dark:text-white font-sans scroll-smooth"
->
-  <!-- Navbar -->
-  <nav
-    class="fixed top-0 left-0 right-0 z-50 bg-white/80 border-b border-slate-200/70 backdrop-blur-md dark:bg-slate-900/80 dark:border-slate-800"
-  >
-    <div
-      class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto px-4 py-3"
-    >
-      <!-- Brand -->
-      <a href="#home" class="flex items-center space-x-2 rtl:space-x-reverse">
-        <span
-          class="text-2xl font-semibold text-blue-500 dark:text-blue-400 tracking-wide"
-        >
-          Ziaurrahman<span class="text-slate-900 dark:text-gray-200">.dev</span>
-        </span>
-      </a>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.5rem;
+      }
 
-      <div class="flex items-center gap-2">
-        <!-- Dark mode toggle -->
-        <!-- <button
-          type="button"
-          onclick="toggleDarkMode()"
-          class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-          aria-label="Toggle dark mode"
-        >
-          <svg
-            class="w-5 h-5 dark:hidden"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <circle cx="12" cy="12" r="4" />
-            <path
-              d="M12 3v2.5M12 18.5V21M4.22 4.22 5.9 5.9M18.1 18.1l1.68 1.68M3 12h2.5M18.5 12H21M4.22 19.78 5.9 18.1M18.1 5.9 19.78 4.22"
-            />
-          </svg>
-          <svg
-            class="w-5 h-5 hidden dark:block"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.6"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M21 12.79A9 9 0 0111.21 3 7 7 0 0012 17a7 7 0 009-4.21z"
-            />
-          </svg>
-        </button> -->
+      :focus-visible {
+        outline: 3px solid #ffe694;
+        outline-offset: 3px;
+      }
 
-        <!-- Mobile menu button -->
-        <button
-          data-collapse-toggle="navbar-default"
-          type="button"
-          class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-300 dark:hover:bg-gray-800 dark:focus:ring-gray-700"
-          aria-controls="navbar-default"
-          aria-expanded="false"
-        >
-          <span class="sr-only">Open main menu</span>
-          <svg
-            class="w-5 h-5"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 17 14"
-          >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M1 1h15M1 7h15M1 13h15"
-            />
-          </svg>
-        </button>
-      </div>
+      .display {
+        font-stretch: 125%;
+        letter-spacing: -0.03em;
+      }
 
-      <!-- Menu -->
-      <div class="hidden w-full md:block md:w-auto" id="navbar-default">
-        <ul
-          class="font-medium flex flex-col p-4 mt-4 border border-gray-100 rounded-lg bg-gray-50/90 md:flex-row md:space-x-6 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent dark:bg-gray-900/90 md:dark:bg-transparent dark:border-gray-700"
-        >
-          <li>
-            <a
-              href="#home"
-              class="block py-2 px-3 text-gray-900 rounded-sm md:p-0 hover:text-blue-600 md:hover:text-blue-500 dark:text-gray-100 dark:hover:text-blue-400 transition"
-              aria-current="page"
-              >Home</a
-            >
-          </li>
-          <li>
-            <a
-              href="#about"
-              class="block py-2 px-3 text-gray-900 rounded-sm md:p-0 hover:text-blue-600 md:hover:text-blue-500 dark:text-gray-100 dark:hover:text-blue-400 transition"
-              >About</a
-            >
-          </li>
-          <li>
-            <a
-              href="#projects"
-              class="block py-2 px-3 text-gray-900 rounded-sm md:p-0 hover:text-blue-600 md:hover:text-blue-500 dark:text-gray-100 dark:hover:text-blue-400 transition"
-              >Projects</a
-            >
-          </li>
-          <li>
-            <a
-              href="#services"
-              class="block py-2 px-3 text-gray-900 rounded-sm md:p-0 hover:text-blue-600 md:hover:text-blue-500 dark:text-gray-100 dark:hover:text-blue-400 transition"
-              >Services</a
-            >
-          </li>
-          <li>
-            <a
-              href="#contact"
-              class="block py-2 px-3 text-gray-900 rounded-sm md:p-0 hover:text-blue-600 md:hover:text-blue-500 dark:text-gray-100 dark:hover:text-blue-400 transition"
-              >Contact</a
-            >
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+      .hero {
+        background:
+          radial-gradient(90% 80% at 85% 0%, #12438a, transparent 70%), #0a2f66;
+      }
 
-  <!-- Hero Section -->
-  <section
-    id="home"
-    class="min-h-screen flex items-center px-6 pt-32 pb-16 bg-gradient-to-br from-z-bg via-slate-900 to-slate-950"
-  >
-    <div
-      class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-    >
-      <!-- Text -->
-      <div class="text-center md:text-left space-y-5">
-        <p
-          class="inline-flex items-center gap-2 text-xs tracking-[0.25em] uppercase text-blue-300/90 bg-blue-500/10 border border-blue-500/30 rounded-full px-4 py-1 mb-1"
-        >
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Good Day!
-        </p>
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
-          I'm
-          <span class="text-blue-500">Ziaurrahman</span>,
-          <br />
-          <span class="text-gray-100 text-3xl md:text-4xl">
-            Web Developer & Software Enthusiast
-          </span>
-        </h1>
-        <p
-          class="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto md:mx-0"
-        >
-          I build web applications from intuitive, pixel-perfect interfaces to
-          reliable, scalable backends. Focused on clean architecture and
-          long-term maintainability.
-        </p>
+      .hero-photo {
+        width: min(100%, 24rem);
+      }
 
+      /* Mobile: photo card on top, with the name over its lower edge */
+      @media (max-width: 767.98px) {
+        .hero-photo {
+          order: -1;
+        }
+        .hero-text,
+        .hero-stats {
+          width: min(100%, 24rem);
+          margin-inline: auto;
+        }
+        .hero-text {
+          margin-top: -9.25rem;
+        }
+        .hero-role,
+        .hero-name {
+          padding-left: 1rem;
+        }
+        .hero-name {
+          font-size: min(10.2vw, 2.9rem);
+        }
+        /* The photo's red panel sits here, so the short red rule is not needed */
+        .hero-rule {
+          display: none;
+        }
+        .hero-text .hero-rule + p {
+          margin-top: 4.5rem;
+        }
+        .hero-shade {
+          background: linear-gradient(
+            0deg,
+            rgb(7 36 80 / 0.9),
+            rgb(7 36 80 / 0.65) 22%,
+            transparent 45%
+          );
+        }
+      }
+
+      /* Tablet: text and photo side by side, stats in a row underneath */
+      @media (min-width: 768px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+        }
+        .hero-stats {
+          grid-column: 1 / -1;
+        }
+        .hero-name {
+          font-size: 5.6vw;
+        }
+      }
+
+      /* Desktop: three columns, with the name running onto the photo */
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: auto auto minmax(0, 1fr);
+        }
+        .hero-stats {
+          grid-column: auto;
+        }
+        .hero-name {
+          font-size: clamp(3.8rem, calc(10.5vw - 2.9rem), 5.5rem);
+          white-space: nowrap;
+          margin-right: -8rem;
+        }
+        .hero-photo {
+          width: clamp(17rem, calc((100svh - 11rem) * 0.7), min(33vw, 26rem));
+        }
+        .hero-shade {
+          background: linear-gradient(
+            90deg,
+            rgb(7 36 80 / 0.8),
+            transparent 45%
+          );
+        }
+      }
+
+      /* Entrance: text slides in from the left, photo and stats from the right */
+      @keyframes slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(var(--from));
+        }
+      }
+
+      .from-left,
+      .from-right {
+        animation: slide-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s)
+          backwards;
+      }
+
+      .from-left {
+        --from: -5rem;
+      }
+      .from-right {
+        --from: 5rem;
+      }
+
+      /* Page theme: marine by default, butter while Projects is on screen */
+      html {
+        --page: #0a2f66;
+        --ink: #ffffff;
+        --accent: #ffe694;
+      }
+      html.on-butter {
+        --page: #ffe694;
+        --ink: #0a2f66;
+        --accent: #bf0f23;
+      }
+      body,
+      .site-nav {
+        background: var(--page);
+        color: var(--ink);
+        transition:
+          background-color 0.5s ease,
+          color 0.5s ease;
+      }
+      .accent {
+        color: var(--accent);
+        transition: color 0.5s ease;
+      }
+      .site-nav a:hover {
+        color: var(--accent);
+      }
+      .site-nav :focus-visible {
+        outline-color: var(--accent);
+      }
+
+      /* The hero's own background fades away with the theme change */
+      .hero {
+        position: relative;
+        background: none;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(90% 80% at 85% 0%, #12438a, transparent 70%);
+        transition: opacity 0.5s ease;
+      }
+      .on-butter .hero::before {
+        opacity: 0;
+      }
+      .hero-grid {
+        position: relative;
+        opacity: var(--hero-fade, 1);
+      }
+      /* Coming back from butter, wait for the background before showing the hero */
+      @keyframes hero-back {
+        0%,
+        50% {
+          opacity: 0;
+        }
+      }
+      .was-butter:not(.on-butter) .hero-grid {
+        animation: hero-back 0.5s ease;
+      }
+
+      /* Projects: each card pins under the navbar and the next one covers it.
+         --enter (0-1) and --depth (cards on top) are set from the scroll position. */
+      #projects {
+        --step: 0.75rem;
+        --card-h: min(100svh - 9rem, 26rem);
+        /* Centred in the space below the navbar, never closer than 5.25rem */
+        --pin: max(5.25rem, (100svh + 1.75rem - var(--card-h)) / 2);
+        /* Ends the page exactly when the last card reaches its pin */
+        padding-bottom: calc(
+          100svh - var(--pin) - (var(--count) - 1) * var(--step) - var(--card-h)
+        );
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        /* Scroll distance per card: contents finish appearing 45svh after the pin */
+        gap: 90svh;
+      }
+      /* Holds the last card in place while its contents appear */
+      .stack::after {
+        content: "";
+        margin-top: -35svh;
+      }
+      .stack-item {
+        position: sticky;
+        top: calc(var(--pin) + var(--i) * var(--step));
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        align-content: center;
+        gap: 1.5rem;
+        height: var(--card-h);
+        padding: 1.25rem;
+        border-radius: 0.75rem;
+        background:
+          radial-gradient(90% 80% at 85% 0%, #1a55a8, transparent 70%), #12438a;
+        color: #ffffff;
+        transform: scale(calc(1 - var(--depth, 0) * 0.04));
+        transform-origin: top;
+      }
+      .stack-item:nth-child(even) .card {
+        background:
+          radial-gradient(90% 80% at 15% 0%, #12438a, transparent 70%), #0a2f66;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #072450;
+        opacity: calc(var(--depth, 0) * 0.3);
+        pointer-events: none;
+      }
+      .card-media,
+      .card-text {
+        --side: 1;
+        opacity: var(--enter, 1);
+        transform: translateX(calc((1 - var(--enter, 1)) * var(--side) * 35%));
+      }
+      .card-media {
+        --side: -1;
+        --panel-y: 0.5rem;
+        position: relative;
+      }
+      /* Same red panel as behind the hero photo */
+      .card-media::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        translate: var(--panel, var(--panel-y)) var(--panel-y);
+        border-radius: 0.375rem;
+        background: #e3172d;
+      }
+      .card-media img {
+        position: relative;
+        border-radius: 0.375rem;
+      }
+      .card-title {
+        margin-top: 0.25rem;
+        font-size: 1.5rem;
+        line-height: 1.1;
+      }
+      /* As in the hero, phones have the red panel instead of the rule */
+      .card-rule {
+        display: none;
+      }
+      /* Short phones: keep everything inside the fixed card height */
+      @media (max-width: 639.98px) and (max-height: 639.98px) {
+        .card {
+          gap: 1.25rem;
+          padding-block: 1rem;
+        }
+        .card-kind {
+          display: none;
+        }
+        .card-title {
+          font-size: 1.25rem;
+        }
+      }
+
+      @media (min-width: 640px) {
+        #projects {
+          --card-h: min(100svh - 9rem, 42rem);
+        }
+        .card {
+          gap: 2.25rem;
+          padding: 2rem;
+        }
+        /* The image gives way so the text always fits the card's height */
+        .card-media {
+          width: min(100%, (var(--card-h) - 18.5rem) * 2.117);
+        }
+        .card-media {
+          --panel-y: 1rem;
+        }
+        .card-title {
+          font-size: 2.25rem;
+        }
+        .card-rule {
+          display: block;
+        }
+      }
+      @media (min-width: 1024px) {
+        #projects {
+          --card-h: min(100svh - 9rem, 30rem);
+        }
+        .card {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+          align-items: center;
+          gap: 3.5rem;
+          padding: 2rem 3rem;
+        }
+        .card-media {
+          width: 100%;
+        }
+        .card-title {
+          font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+        }
+        .stack-item:nth-child(even) .card {
+          grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+        .stack-item:nth-child(even) .card-media {
+          --side: 1;
+          --panel: -1rem;
+          order: 1;
+        }
+        .stack-item:nth-child(even) .card-text {
+          --side: -1;
+        }
+      }
+
+      /* Scroll choreography. --p is each part's own 0-1 share of the card's
+         --enter, starting at --d, so it plays forwards and backwards. */
+      @media (prefers-reduced-motion: no-preference) and (min-height: 520.02px) {
+        .card-media,
+        .card-media::before,
+        .card-text > * {
+          --p: clamp(0, (var(--enter, 1) - var(--d, 0)) / 0.5, 1);
+        }
+        /* The image swings in like a door */
+        .card-media {
+          --d: 0.1;
+          opacity: var(--p);
+          transform: perspective(70rem)
+            translateX(calc((1 - var(--p)) * var(--side) * 40%))
+            rotateY(calc((1 - var(--p)) * var(--side) * -35deg));
+        }
+        /* The red panel slides out from behind it */
+        .card-media::before {
+          --d: 0.5;
+          transform: translate(
+            calc((var(--p) - 1) * var(--panel, var(--panel-y))),
+            calc((var(--p) - 1) * var(--panel-y))
+          );
+        }
+        /* The text arrives line by line */
+        .card-text {
+          opacity: 1;
+          transform: none;
+        }
+        .card-text > * {
+          opacity: var(--p);
+          transform: translateX(calc((1 - var(--p)) * var(--side) * 6rem));
+        }
+        .card-text > :nth-child(1) {
+          --d: 0.1;
+        }
+        .card-text > :nth-child(2) {
+          --d: 0.2;
+        }
+        .card-text > :nth-child(3) {
+          --d: 0.3;
+        }
+        .card-text > :nth-child(4) {
+          --d: 0.5;
+        }
+        .card-text > .card-rule {
+          transform: scaleX(var(--p));
+          transform-origin: left;
+        }
+
+        /* The section title rises letter by letter */
+        .rise {
+          display: inline-block;
+          overflow: hidden;
+          padding-block: 0.1em 0.25em;
+          margin-block: -0.1em -0.25em;
+        }
+        .rise > span {
+          display: inline-block;
+          transform: translateY(
+            calc((1 - clamp(0, var(--title, 1) * 2 - var(--n) / 12, 1)) * 130%)
+          );
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+        /* The hero photo scrolls a little slower than the text */
+        .hero-photo {
+          translate: 0 calc(var(--scrolled, 0) * 6rem);
+        }
+      }
+
+      .card-media img {
+        transition: translate 0.3s ease;
+      }
+      @media (hover: hover) {
+        .card:hover .card-media img {
+          translate: 0 -0.375rem;
+        }
+      }
+
+      /* Plain list when motion is off or the screen is too short to pin a card */
+      @media (prefers-reduced-motion: reduce), (max-height: 520px) {
+        #projects {
+          padding-bottom: 6rem;
+        }
+        .stack {
+          gap: 1.5rem;
+        }
+        .stack::after {
+          display: none;
+        }
+        .stack-item {
+          position: static;
+        }
+        .card {
+          height: auto;
+          transform: none;
+        }
+        .card::after {
+          display: none;
+        }
+        .card-media,
+        .card-text {
+          opacity: 1;
+          transform: none;
+        }
+        .card-media {
+          width: 100%;
+        }
+      }
+      @media (max-height: 520px) and (min-width: 640px) {
+        .card {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="font-sans">
+    <div id="app" v-cloak>
+      <!-- Navbar -->
+      <nav
+        class="site-nav fixed inset-x-0 top-0 z-50"
+        aria-label="Main"
+        @keydown.esc="menuOpen = false"
+      >
         <div
-          class="flex flex-col sm:flex-row items-center gap-3 justify-center md:justify-start"
+          class="max-w-[1280px] mx-auto px-5 md:px-8 h-16 flex items-center justify-between"
         >
           <a
-            href="#projects"
-            class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-medium transition shadow-md hover:shadow-lg"
+            href="#home"
+            class="display text-xl font-bold"
+            @click="menuOpen = false"
           >
-            Peek My Projects
+            Ziaurrahman<span class="accent">.dev</span>
+          </a>
+
+          <ul class="hidden md:flex gap-8 font-medium">
+            <li v-for="link in links" :key="link.href">
+              <a
+                :href="link.href"
+                class="py-3"
+                >{{ link.label }}</a
+              >
+            </li>
+          </ul>
+
+          <button
+            type="button"
+            class="md:hidden -mr-2 w-11 h-11 grid place-items-center"
+            :aria-expanded="menuOpen"
+            aria-controls="mobile-menu"
+            :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+            @click="menuOpen = !menuOpen"
+          >
             <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
+              class="w-6 h-6"
               viewBox="0 0 24 24"
-              stroke-width="1.6"
+              fill="none"
               stroke="currentColor"
-              class="w-5 h-5"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
             >
               <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M9 5l7 7-7 7"
+                :d="menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'"
               />
             </svg>
-          </a>
-
-          <a
-            href="#contact"
-            class="inline-flex items-center gap-2 text-sm text-blue-300 hover:text-blue-200"
-          >
-            Contact me
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Image -->
-      <div class="relative flex justify-center">
-        <div class="relative w-72 h-72 md:w-80 md:h-80">
-          <!-- Glow Background -->
-          <div
-            class="absolute inset-0 rounded-full bg-blue-700 blur-3xl opacity-30 animate-pulse z-0"
-          ></div>
-          <!-- Photo -->
-          <img
-            src="hero.jpeg"
-            alt="Portrait of Ziaurrahman"
-            class="relative z-10 rounded-full w-full h-full object-cover border-4 border-blue-600 shadow-xl hover:scale-105 transition duration-300 ease-in-out"
-          />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="py-24 px-6 bg-z-section">
-    <div class="max-w-5xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-blue-400">
-        About Me
-      </h2>
-      <p
-        class="text-gray-300 leading-relaxed text-base md:text-lg mb-10 max-w-3xl mx-auto"
-      >
-        I have experience building interactive websites, web applications, and
-        modern responsive user interfaces. I enjoy solving problems across the
-        stack—from frontend usability and design systems to backend APIs,
-        database design, and deployment.
-      </p>
-
-      <h3 class="text-2xl font-semibold text-blue-300 mb-6 mt-10">
-        Tech Stack & Tools
-      </h3>
-      <div
-        class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-4 md:gap-5 items-center justify-center"
-      >
-        <img
-          src="stacks/js-logo.png"
-          alt="JavaScript"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/ts-logo.png"
-          alt="TypeScript"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/php-logo.png"
-          alt="PHP"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/java-logo.jpg"
-          alt="Java"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/python-logo.png"
-          alt="Python"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/laravel-logo.png"
-          alt="Laravel"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/nestjs-logo.png"
-          alt="NestJS"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/vuejs-logo.png"
-          alt="VueJS"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/angularjs-logo.png"
-          alt="AngularJS"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/express-js-logo.png"
-          alt="ExpressJS"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/mysql-logo.png"
-          alt="MySQL"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-        <img
-          src="stacks/vim-logo.png"
-          alt="Vim"
-          class="w-14 h-14 md:w-16 md:h-16 mx-auto bg-white rounded-xl p-2 shadow-sm"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="py-24 px-6 bg-z-bg">
-    <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-blue-400">
-        My Handcrafts
-      </h2>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Project Card -->
-        <div
-          class="max-w-sm mx-auto bg-slate-900/70 border border-slate-700 rounded-2xl shadow-md overflow-hidden hover:scale-[1.02] hover:shadow-xl transition transform"
-        >
-          <a href="https://perdin.mitra10.com/login" target="_blank">
-            <img
-              class="rounded-t-2xl w-full h-48 object-cover"
-              src="projects/mitra10.png"
-              alt="Official travel backend"
-            />
-          </a>
-          <div class="p-5 text-left">
-            <h5 class="mb-2 text-xl font-semibold tracking-tight text-white">
-              Official Travel · Backend
-            </h5>
-            <p class="mb-4 text-gray-400 text-sm leading-relaxed">
-              A travel request and approval system designed for managing employee
-              business trips. Includes automated workflows, budgeting control,
-              multi-role access, and PDF document generation for approval
-              letters.
-            </p>
-
-            <a
-              href="https://perdin.mitra10.com/login"
-              target="_blank"
-              class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
-            >
-              See more
-              <svg
-                class="w-4 h-4 ms-2 rtl:rotate-180"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 14 10"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M1 5h12m0 0L9 1m4 4L9 9"
-                />
-              </svg>
-            </a>
-          </div>
+          </button>
         </div>
 
-        <div
-          class="max-w-sm mx-auto bg-slate-900/70 border border-slate-700 rounded-2xl shadow-md overflow-hidden hover:scale-[1.02] hover:shadow-xl transition transform"
-        >
-          <a href="https://ppdb.smp-smktintaemas.sch.id/" target="_blank">
-            <img
-              class="rounded-t-2xl w-full h-48 object-cover"
-              src="projects/ppdb.png"
-              alt="PPDB Online"
-            />
-          </a>
-          <div class="p-5 text-left">
-            <h5 class="mb-2 text-xl font-semibold tracking-tight text-white">
-              PPDB Online · Admission System
-            </h5>
-            <p class="mb-4 text-gray-400 text-sm leading-relaxed">
-              An online student admission system that streamlines the registration
-              process for new students. Real-time submissions, document
-              validation, quota management, and announcement modules.
-            </p>
-
-            <a
-              href="https://ppdb.smp-smktintaemas.sch.id/"
-              target="_blank"
-              class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
-            >
-              See more
-              <svg
-                class="w-4 h-4 ms-2 rtl:rotate-180"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 14 10"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M1 5h12m0 0L9 1m4 4L9 9"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="max-w-sm mx-auto bg-slate-900/70 border border-slate-700 rounded-2xl shadow-md overflow-hidden hover:scale-[1.02] hover:shadow-xl transition transform"
-        >
-          <a href="https://inven.smp-smktintaemas.sch.id/" target="_blank">
-            <img
-              class="rounded-t-2xl w-full h-48 object-cover"
-              src="projects/inven.png"
-              alt="Inventory management"
-            />
-          </a>
-          <div class="p-5 text-left">
-            <h5 class="mb-2 text-xl font-semibold tracking-tight text-white">
-              Inventory Management · Web App
-            </h5>
-            <p class="mb-4 text-gray-400 text-sm leading-relaxed">
-              A lightweight inventory management system for tracking assets, stock
-              levels, and item movement. Includes history logs, role-based access,
-              and clear reporting.
-            </p>
-
-            <a
-              href="https://inven.smp-smktintaemas.sch.id/"
-              target="_blank"
-              class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
-            >
-              See more
-              <svg
-                class="w-4 h-4 ms-2 rtl:rotate-180"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 14 10"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M1 5h12m0 0L9 1m4 4L9 9"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="max-w-sm mx-auto bg-slate-900/70 border border-slate-700 rounded-2xl shadow-md overflow-hidden hover:scale-[1.02] hover:shadow-xl transition transform"
-        >
-          <a href="https://danitama.smartonline.id" target="_blank">
-            <img
-              class="rounded-t-2xl w-full h-48 object-cover"
-              src="projects/marketing.png"
-              alt="Marketing app"
-            />
-          </a>
-          <div class="p-5 text-left">
-            <h5 class="mb-2 text-xl font-semibold tracking-tight text-white">
-              Marketing & Sales Dashboard
-            </h5>
-            <p class="mb-4 text-gray-400 text-sm leading-relaxed">
-              A web-based marketing and sales application to manage leads, customer
-              interactions, and pipelines. Includes follow-up reminders, analytics,
-              and integrations.
-            </p>
-
-            <a
-              href="https://danitama.smartonline.id"
-              target="_blank"
-              class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition"
-            >
-              See more
-              <svg
-                class="w-4 h-4 ms-2 rtl:rotate-180"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 14 10"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M1 5h12m0 0L9 1m4 4L9 9"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Section -->
-  <section id="services" class="py-24 px-6 bg-z-section">
-    <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-10 text-blue-400">
-        My Services
-      </h2>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Service Card -->
-        <div
-          class="flex flex-col items-center bg-white/5 border border-slate-700 rounded-2xl shadow-sm dark:bg-slate-900/80 p-6 text-center transition hover:border-blue-500/80 hover:-translate-y-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-10 h-10 text-blue-400 mb-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M9.75 6.75h4.5m-6 3h7.5m-9 3h10.5M4.5 6.75h.008v.008H4.5V6.75Zm0 3h.008v.008H4.5V9.75Zm0 3h.008v.008H4.5v-.008Z"
-            />
-          </svg>
-          <h5 class="mb-2 text-lg font-semibold text-white">Interactive</h5>
-          <p class="text-gray-400 text-sm">
-            Modern user interactions that feel alive, intuitive, and purposeful.
-          </p>
-        </div>
-
-        <div
-          class="flex flex-col items-center bg-white/5 border border-slate-700 rounded-2xl shadow-sm dark:bg-slate-900/80 p-6 text-center transition hover:border-blue-500/80 hover:-translate-y-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-10 h-10 text-blue-400 mb-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M4.5 6.75l7.5 4.5 7.5-4.5m-15 6l7.5 4.5 7.5-4.5"
-            />
-          </svg>
-          <h5 class="mb-2 text-lg font-semibold text-white">Responsive</h5>
-          <p class="text-gray-400 text-sm">
-            Seamless experiences from mobile screens to desktop monitors.
-          </p>
-        </div>
-
-        <div
-          class="flex flex-col items-center bg-white/5 border border-slate-700 rounded-2xl shadow-sm dark:bg-slate-900/80 p-6 text-center transition hover:border-blue-500/80 hover:-translate-y-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-10 h-10 text-blue-400 mb-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M3 3v18h18V3H3Zm9 3v12"
-            />
-          </svg>
-          <h5 class="mb-2 text-lg font-semibold text-white">Scalable</h5>
-          <p class="text-gray-400 text-sm">
-            Architectures prepared to handle more users, features, and data.
-          </p>
-        </div>
-
-        <div
-          class="flex flex-col items-center bg-white/5 border border-slate-700 rounded-2xl shadow-sm dark:bg-slate-900/80 p-6 text-center transition hover:border-blue-500/80 hover:-translate-y-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-10 h-10 text-blue-400 mb-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M12 4.5v15m7.5-7.5h-15"
-            />
-          </svg>
-          <h5 class="mb-2 text-lg font-semibold text-white">
-            High Performance
-          </h5>
-          <p class="text-gray-400 text-sm">
-            Optimized assets, caching, and efficient queries for fast load times.
-          </p>
-        </div>
-
-        <div
-          class="flex flex-col items-center bg-white/5 border border-slate-700 rounded-2xl shadow-sm dark:bg-slate-900/80 p-6 text-center transition hover:border-blue-500/80 hover:-translate-y-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-10 h-10 text-blue-400 mb-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M6.75 4.5l10.5 7.5-10.5 7.5"
-            />
-          </svg>
-          <h5 class="mb-2 text-lg font-semibold text-white">
-            Clean Architecture
-          </h5>
-          <p class="text-gray-400 text-sm">
-            Clear boundaries between layers, easier testing, and safer changes.
-          </p>
-        </div>
-
-        <div
-          class="flex flex-col items-center bg-white/5 border border-slate-700 rounded-2xl shadow-sm dark:bg-slate-900/80 p-6 text-center transition hover:border-blue-500/80 hover:-translate-y-1"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-10 h-10 text-blue-400 mb-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="1.5"
-              d="M4.5 4.5h15v15h-15v-15z"
-            />
-          </svg>
-          <h5 class="mb-2 text-lg font-semibold text-white">
-            Maintainable Codebase
-          </h5>
-          <p class="text-gray-400 text-sm">
-            Code that can evolve—documented, structured, and friendly for teams.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="py-24 px-6 bg-z-bg text-white">
-    <div class="max-w-2xl mx-auto text-center mb-10">
-      <h2 class="text-3xl md:text-4xl font-bold text-blue-400 mb-4">
-        Let's Work Together
-      </h2>
-      <p class="text-gray-400 text-base md:text-lg">
-        I'm open for collaboration, project inquiries, or just a friendly hello.
-        Fill the form below and I'll get back to you.
-      </p>
-    </div>
-
-    <div
-      class="max-w-2xl mx-auto bg-slate-900/80 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-lg"
-    >
-      <form action="https://formspree.io/f/xvgrqyal" method="POST">
-        <div class="grid md:grid-cols-2 md:gap-6">
-          <!-- Name -->
-          <div class="relative z-0 w-full mb-6 group">
-            <input
-              type="text"
-              name="name"
-              id="name"
-              class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-blue-500 peer"
-              placeholder=" "
-              required
-            />
-            <label
-              for="name"
-              class="absolute text-sm text-gray-400 duration-300 transform -translate-y-4 scale-90 top-2.5 -z-10 origin-[0]
-              peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0
-              peer-focus:scale-90 peer-focus:-translate-y-4 peer-focus:text-blue-400"
-            >
-              Your Name
-            </label>
-          </div>
-
-          <!-- Email -->
-          <div class="relative z-0 w-full mb-6 group">
-            <input
-              type="email"
-              name="email"
-              id="email"
-              class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-blue-500 peer"
-              placeholder=" "
-              required
-            />
-            <label
-              for="email"
-              class="absolute text-sm text-gray-400 duration-300 transform -translate-y-4 scale-90 top-2.5 -z-10 origin-[0]
-              peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0
-              peer-focus:scale-90 peer-focus:-translate-y-4 peer-focus:text-blue-400"
-            >
-              Your Email
-            </label>
-          </div>
-        </div>
-
-        <!-- Message -->
-        <div class="relative z-0 w-full mb-6 group">
-          <textarea
-            name="message"
-            id="message"
-            rows="4"
-            class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-600 appearance-none focus:outline-none focus:ring-0 focus:border-blue-500 peer"
-            placeholder=" "
-            required
-          ></textarea>
-          <label
-            for="message"
-            class="absolute text-sm text-gray-400 duration-300 transform -translate-y-4 scale-90 top-2.5 -z-10 origin-[0]
-            peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0
-            peer-focus:scale-90 peer-focus:-translate-y-4 peer-focus:text-blue-400"
-          >
-            Your Message
-          </label>
-        </div>
-
-        <!-- Submit Button -->
-        <button
-          type="submit"
-          class="w-full sm:w-auto inline-flex items-center justify-center text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-500/50 font-medium rounded-xl text-sm px-6 py-2.5 text-center transition"
-        >
-          Send Message
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-z-bg text-gray-400 border-t border-slate-800">
-    <div class="max-w-screen-xl mx-auto px-6 py-8 md:py-10">
-      <div
-        class="flex flex-col md:flex-row items-center md:justify-between gap-6"
-      >
-        <!-- Logo & Name -->
-        <a href="#home" class="flex items-center space-x-2">
-          <span class="text-xl md:text-2xl font-semibold text-white">
-            <span class="text-blue-500">Ziaurrahman</span
-            ><span class="text-gray-300">.dev</span>
-          </span>
-        </a>
-
-        <!-- Navigation Links -->
         <ul
-          class="flex flex-wrap justify-center md:justify-start gap-4 text-sm font-medium"
+          id="mobile-menu"
+          v-show="menuOpen"
+          class="md:hidden px-5 pb-4 border-t border-white/10"
         >
-          <li>
-            <a href="#about" class="hover:text-blue-400 transition">About</a>
-          </li>
-          <li>
-            <a href="#projects" class="hover:text-blue-400 transition"
-              >Projects</a
-            >
-          </li>
-          <li>
-            <a href="#services" class="hover:text-blue-400 transition"
-              >Services</a
-            >
-          </li>
-          <li>
-            <a href="#contact" class="hover:text-blue-400 transition"
-              >Contact</a
+          <li v-for="link in links" :key="link.href">
+            <a
+              :href="link.href"
+              class="block py-3 text-lg font-medium"
+              @click="menuOpen = false"
+              >{{ link.label }}</a
             >
           </li>
         </ul>
-      </div>
+      </nav>
 
-      <hr class="my-6 border-gray-800" />
-
-      <!-- Bottom -->
-      <div
-        class="flex flex-col sm:flex-row items-center justify-between text-sm text-gray-500"
+      <!-- Hero Section -->
+      <section
+        id="home"
+        class="hero lg:min-h-[100svh] flex items-center pt-24 md:pt-28 pb-16 lg:pt-24 lg:pb-12 overflow-hidden"
       >
-        <span>© 2025 Ziaurrahman. All rights reserved.</span>
-        <span class="mt-2 sm:mt-0">Developed with passion.</span>
-      </div>
+        <div
+          class="hero-grid w-full max-w-[1280px] mx-auto px-5 md:px-8 grid gap-12 items-center"
+        >
+          <!-- Text -->
+          <div class="hero-text relative z-10">
+            <p
+              class="hero-role from-left text-xl md:text-2xl font-semibold text-butter"
+            >
+              Software Engineer
+            </p>
+            <h1
+              class="from-left hero-name display font-extrabold leading-none mt-3"
+              style="--delay: 0.1s"
+            >
+              Ziaurrahman
+            </h1>
+            <div
+              class="hero-rule from-left w-24 h-1.5 bg-signal mt-7"
+              style="--delay: 0.2s"
+              aria-hidden="true"
+            ></div>
+            <p
+              class="from-left mt-7 lg:max-w-[20rem] xl:max-w-none text-xl font-bold leading-snug"
+              style="--delay: 0.3s"
+            >
+              <span class="inline-block mr-1">Building Software.</span>
+              <span class="inline-block">Engineering Solutions.</span>
+            </p>
+            <p
+              class="from-left mt-3 max-w-md lg:max-w-[20rem] xl:max-w-md text-lg text-pretty leading-relaxed text-gray-300"
+              style="--delay: 0.35s"
+            >
+              A Software Engineer passionate about designing and building
+              reliable, scalable, and impactful digital solutions.
+            </p>
+            <div
+              class="from-left mt-9 flex flex-wrap items-center gap-x-7 gap-y-3"
+              style="--delay: 0.4s"
+            >
+              <a
+                href="#contact"
+                class="bg-signal hover:bg-signal-dark px-7 py-3.5 rounded-md font-semibold transition-colors"
+                >Let's talk</a
+              >
+              <a
+                href="#projects"
+                class="py-3 font-semibold text-butter underline decoration-2 underline-offset-8 hover:text-white transition-colors"
+                >See my projects</a
+              >
+            </div>
+          </div>
+
+          <!-- Photo -->
+          <div
+            class="from-right hero-photo relative mx-auto"
+            style="--delay: 0.2s"
+          >
+            <div
+              class="absolute inset-0 translate-x-4 translate-y-4 bg-signal rounded-md"
+              aria-hidden="true"
+            ></div>
+            <div class="relative aspect-[5/7] rounded-md overflow-hidden">
+              <img
+                src="hero/hero_main.jpeg"
+                width="668"
+                height="1002"
+                alt="Portrait of Ziaurrahman in a black suit with a medal, looking up"
+                class="w-full h-full object-cover"
+              />
+              <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <dl
+            class="hero-stats grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-12 lg:text-right"
+          >
+            <div
+              v-for="(stat, i) in stats"
+              :key="stat.label"
+              :style="{ '--delay': `${0.4 + i * 0.1}s` }"
+              class="from-right flex flex-col-reverse justify-end lg:flex-col"
+            >
+              <dt class="text-sm md:text-base text-gray-300">
+                {{ stat.label }}
+              </dt>
+              <dd class="display text-4xl md:text-5xl font-bold text-butter">
+                {{ stat.value }}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section
+        id="projects"
+        ref="projects"
+        :style="{ '--count': projects.length }"
+        class="max-w-[1280px] mx-auto px-5 md:px-8 pt-16 md:pt-24"
+      >
+        <h2 class="display text-4xl md:text-6xl font-extrabold leading-none">
+          <span class="sr-only">My Handcrafts</span>
+          <span aria-hidden="true">
+            <template v-for="(word, w) in ['My', 'Handcrafts']" :key="word"
+              >{{ w ? " " : "" }}<span class="rise"
+                ><span
+                  v-for="(letter, n) in word"
+                  :key="n"
+                  :style="{ '--n': n + w * 2 }"
+                  >{{ letter }}</span
+                ></span
+              ></template
+            >
+          </span>
+        </h2>
+        <p class="mt-5 mb-12 max-w-md text-lg leading-relaxed">
+          Five web applications, from overseas job search to a sales dashboard.
+        </p>
+
+        <ul class="stack">
+          <li
+            v-for="(project, i) in projects"
+            :key="project.title"
+            ref="cards"
+            class="stack-item"
+            :style="{ '--i': i }"
+          >
+            <article class="card">
+              <div class="card-media">
+                <img
+                  :src="project.image"
+                  :alt="`Screenshot of ${project.title}`"
+                  width="1910"
+                  height="902"
+                  class="w-full aspect-[1910/902] object-cover object-top"
+                />
+              </div>
+              <div class="card-text">
+                <p class="card-kind md:text-xl font-semibold text-butter">
+                  {{ project.kind }}
+                </p>
+                <h3 class="card-title display font-extrabold">
+                  {{ project.title }}
+                </h3>
+                <div
+                  class="card-rule w-24 h-1.5 bg-signal mt-5"
+                  aria-hidden="true"
+                ></div>
+                <p class="mt-3 md:mt-5 leading-relaxed text-pretty text-gray-300">
+                  {{ project.text }}
+                </p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
     </div>
-  </footer>
 
-  <!-- Theme toggle & Flowbite -->
-  <script>
-    function toggleDarkMode() {
-      const html = document.documentElement;
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      } else {
-        html.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      }
-    }
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+    <script>
+      Vue.createApp({
+        data() {
+          return {
+            menuOpen: false,
+            links: [
+              { label: "Home", href: "#home" },
+              { label: "About", href: "#about" },
+              { label: "Projects", href: "#projects" },
+              { label: "Services", href: "#services" },
+              { label: "Contact", href: "#contact" },
+            ],
+            stats: [
+              { value: "5", label: "Featured projects" },
+              { value: "12", label: "Technologies & tools" },
+              { value: "6", label: "Services offered" },
+            ],
+            projects: [
+              {
+                title: "Kerja.LN",
+                kind: "Overseas jobs",
+                text: "A job portal for working abroad, where applicants search by job and country, then sign up and upload their CV.",
+                image: "projects/kerjaln.png",
+              },
+              {
+                title: "Official Travel",
+                kind: "Business travel",
+                text: "Business trip requests and approvals, with budget control, multi-role access, and PDF approval letters.",
+                image: "projects/mitra10.png",
+              },
+              {
+                title: "PPDB Online",
+                kind: "Student admissions",
+                text: "Online student admissions with real-time submissions, document validation, and quota management.",
+                image: "projects/ppdb.png",
+              },
+              {
+                title: "Inventory Management",
+                kind: "Asset tracking",
+                text: "Tracks assets, stock levels, and item movement, with history logs and role-based access.",
+                image: "projects/inven.png",
+              },
+              {
+                title: "Marketing & Sales Dashboard",
+                kind: "Sales and leads",
+                text: "Manages leads, customer interactions, and pipelines, with follow-up reminders and analytics.",
+                image: "projects/marketing.png",
+              },
+            ],
+          };
+        },
+        mounted() {
+          addEventListener("scroll", this.update, { passive: true });
+          addEventListener("resize", this.update);
+          // Tailwind's CDN and the fonts change the layout after mounting
+          new ResizeObserver(this.update).observe(document.body);
+          this.countUp();
+        },
+        methods: {
+          // Everything is derived from the scroll position, so it also runs backwards
+          update() {
+            const root = document.documentElement;
+            const vh = innerHeight;
+            const clamp = (n) => Math.min(1, Math.max(0, n));
 
-    (function () {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else if (theme === 'light') {
-        document.documentElement.classList.remove('dark');
-      }
-    })();
-  </script>
+            // Hero fades out while Projects rises, then the page turns butter.
+            // On tablets Projects already peeks in at the top, so start later there.
+            const rect = this.$refs.projects.getBoundingClientRect();
+            const top = rect.top / vh;
+            const rest = (rect.top + scrollY) / vh;
+            const start = Math.min(0.55, rest - 0.05);
+            const end = start - 0.2;
+            const butter = top < end;
+            root.style.setProperty("--hero-fade", clamp((top - end) / 0.2));
+            root.classList.toggle("on-butter", butter);
+            if (butter) root.classList.add("was-butter");
+            root.style.setProperty("--scrolled", clamp(scrollY / vh));
+            // Where the title is on screen from the start, it is simply there
+            root.style.setProperty(
+              "--title",
+              rest < 0.95 ? 1 : clamp((0.95 - top) / 0.5),
+            );
 
-  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
-</body>
-
+            // Where each card would be without pinning, so progress continues after it
+            const cards = this.$refs.cards;
+            const stack = cards[0].parentElement;
+            const stackTop = stack.getBoundingClientRect().top;
+            const step =
+              cards[0].offsetHeight + parseFloat(getComputedStyle(stack).rowGap);
+            const entered = [];
+            const shown = [];
+            cards.forEach((card, i) => {
+              const pin = parseFloat(getComputedStyle(card).top) || 0;
+              const free = stackTop + i * step;
+              const rise = vh - pin;
+              // 0-1 from the screen's bottom edge to the pin
+              entered.push(clamp((vh - free) / rise));
+              // 0-1 from halfway up until 45% of a screen past the pin
+              const from = pin + rise / 2;
+              shown.push(clamp((from - free) / (rise / 2 + vh * 0.45)));
+            });
+            cards.forEach((card, i) => {
+              const depth = entered.slice(i + 1).reduce((a, b) => a + b, 0);
+              card.style.setProperty("--enter", shown[i]);
+              card.style.setProperty("--depth", depth);
+            });
+          },
+          // Stats count up from zero as they slide in
+          countUp() {
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            // Only the number counts, so values like "2+" keep their suffix
+            const totals = this.stats.map((stat) => stat.value);
+            const begin = performance.now() + 500;
+            const tick = (now) => {
+              const t = Math.min(1, Math.max(0, (now - begin) / 1200));
+              const eased = 1 - (1 - t) ** 3;
+              this.stats.forEach((stat, i) => {
+                stat.value = totals[i].replace(/\d+/, (n) =>
+                  Math.round(n * eased),
+                );
+              });
+              if (t < 1) requestAnimationFrame(tick);
+            };
+            tick(performance.now());
+          },
+        },
+      }).mount("#app");
+    </script>
+  </body>
 </html>
