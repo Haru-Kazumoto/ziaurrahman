@@ -20,7 +20,11 @@ export function scrollProgress({
   return (node) => {
     function update() {
       const vh = innerHeight;
-      const { top, height } = node.getBoundingClientRect();
+      // Where the layout puts the element, not where an effect has moved it to:
+      // otherwise the effect would change its own input
+      const height = node.offsetHeight;
+      let top = -scrollY;
+      for (let el = node; el; el = el.offsetParent) top += el.offsetTop;
       let end = to * vh;
       if (pin) end = vh - height;
       if (along) end = from * vh - height;

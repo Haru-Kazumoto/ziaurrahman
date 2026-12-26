@@ -101,7 +101,7 @@
 
     <!-- Stats -->
     <dl
-      class="hero-stats grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-12 lg:text-right"
+      class="hero-stats grid grid-cols-2 lg:grid-cols-1 gap-4 lg:gap-12 lg:text-right"
     >
       {#each stats as stat, i (stat.label)}
         <div
