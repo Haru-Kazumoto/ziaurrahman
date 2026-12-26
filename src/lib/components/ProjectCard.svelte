@@ -11,6 +11,7 @@
       height="902"
       class="w-full aspect-[1910/902] object-cover object-top"
     />
+    <p class="card-years md:text-xl font-bold">{project.years}</p>
   </div>
   <div class="card-text">
     <p class="card-kind md:text-xl font-semibold text-butter">
@@ -78,6 +79,16 @@
     position: relative;
     border-radius: 0.375rem;
   }
+  /* A tab on the red panel, in the corner where the panel sticks out */
+  .card-years {
+    position: absolute;
+    right: calc(var(--panel, var(--panel-y)) * -1);
+    bottom: calc(var(--panel-y) * -1);
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.375rem 0;
+    background: #e3172d;
+    line-height: 1.25;
+  }
   .card-title {
     margin-top: 0.25rem;
     font-size: 1.5rem;
@@ -143,6 +154,11 @@
       --panel: -1rem;
       order: 1;
     }
+    .flip .card-years {
+      right: auto;
+      left: var(--panel);
+      border-radius: 0 0.375rem;
+    }
     .flip .card-text {
       --side: -1;
     }
@@ -153,6 +169,7 @@
   @media (prefers-reduced-motion: no-preference) and (min-height: 520.02px) {
     .card-media,
     .card-media::before,
+    .card-years,
     .card-text > * {
       --p: clamp(0, (var(--enter, 1) - var(--d, 0)) / 0.5, 1);
     }
@@ -164,8 +181,12 @@
         translateX(calc((1 - var(--p)) * var(--side) * 40%))
         rotateY(calc((1 - var(--p)) * var(--side) * -35deg));
     }
-    /* The red panel slides out from behind it */
-    .card-media::before {
+    /* The red panel slides out from behind it, with the years */
+    .card-years {
+      opacity: var(--p);
+    }
+    .card-media::before,
+    .card-years {
       --d: 0.5;
       transform: translate(
         calc((var(--p) - 1) * var(--panel, var(--panel-y))),

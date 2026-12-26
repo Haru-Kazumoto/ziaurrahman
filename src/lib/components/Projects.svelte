@@ -23,7 +23,8 @@
     </span>
   </h2>
   <p class="mt-5 mb-12 max-w-md text-lg leading-relaxed">
-    Five web applications, from overseas job search to a sales dashboard.
+    Freelancing since 2023, mostly as a
+    <span class="whitespace-nowrap">full-stack</span> developer.
   </p>
 
   <ul class="stack">
