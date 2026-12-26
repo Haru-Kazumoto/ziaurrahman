@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Theme: marine blue (main), bright red (actions), butter yellow (accents) */
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-marine: #0a2f66;
+  --color-marine-light: #12438a;
+  --color-marine-deep: #072450;
+  --color-signal: #e3172d;
+  --color-signal-dark: #bf0f23;
+  --color-butter: #ffe694;
+  --color-butter-light: #fff1c2;
+  --color-gray-300: #dce6f5;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid #ffe694;
+  outline-offset: 3px;
+}
+
+.display {
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+/* Page theme: marine by default, butter while Projects is on screen */
+html {
+  --page: #0a2f66;
+  --ink: #ffffff;
+  --accent: #ffe694;
+}
+html.on-butter {
+  --page: #ffe694;
+  --ink: #0a2f66;
+  --accent: #bf0f23;
+}
+body {
+  background: var(--page);
+  color: var(--ink);
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
